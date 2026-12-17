@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Claude Code (local-only config and instructions)
+.claude/
+CLAUDE.md
