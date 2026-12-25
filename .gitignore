@@ -26,3 +26,4 @@ dist-ssr
 # Claude Code (local-only config and instructions)
 .claude/
 CLAUDE.md
+BUILD_GUIDE.md
