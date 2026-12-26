@@ -15,6 +15,21 @@
 
 import { fretX } from "../lib/fretX.ts"
 
+/**
+ * Helper method to build dots on the fret board
+ * 
+ * @param x: the x location for the fretboard dot
+ * @param z: the z location for the fretboard dot
+ * 
+ * @returns a circular pearl dot mesh object
+ */
+function Dot({ x, z }: { x: number; z: number }) {
+  return <mesh position={[x, 0.102, z]}>
+          <cylinderGeometry args={[0.025, 0.025, 0.004]}></cylinderGeometry>
+          <meshStandardMaterial color="#EDEAF7" />
+        </mesh>
+}
+
 export function Fretboard() {
   //Setup the base variables to be used in fretboard
   const scaleLength = 6.5
@@ -22,6 +37,7 @@ export function Fretboard() {
   const neckLength = 4
   const stringRadius = 0.005
 
+  //Build out the frets
   const neckSpots = Array.from({ length:15 }, (_, i) => i + 1)
   const frets = neckSpots.map(i => {
     const fretSpot = fretX(i, scaleLength)
@@ -31,12 +47,31 @@ export function Fretboard() {
     </mesh>
   })
 
+  //Build out the strings
   const stringSpots = Array.from({ length:6 }, (_, i) => i)
   const strings = stringSpots.map(i => {
     return <mesh key={i} rotation={[0, 0, Math.PI / 2]} position={[nut + neckLength / 2, 0.12, -0.22 + i * 0.088]}>
       <cylinderGeometry args={[stringRadius, stringRadius, neckLength]} />
       <meshStandardMaterial color="silver" />
     </mesh>
+  })
+
+  //Dots on the fretboard
+  const dotFrets = [3, 5, 7, 9, 12]
+  const dots = dotFrets.map(i => {
+
+    const fret1 = fretX(i - 1, scaleLength)
+    const fret2 = fretX(i, scaleLength)
+    const dotPosition = (fret1 + fret2) / 2
+
+    if (i === 12) {
+      return <group key={i}>
+        <Dot x = {dotPosition} z = {0.1} /> 
+        <Dot x = {dotPosition} z = {-0.1} /> 
+      </group>
+    } else {
+      return <Dot x = {dotPosition} z = {0} />
+    }
   })
 
   return <group>
@@ -46,5 +81,6 @@ export function Fretboard() {
     </mesh>
     {frets}
     {strings}
+    {dots}
   </group>
 }
