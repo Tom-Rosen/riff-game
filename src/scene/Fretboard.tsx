@@ -70,7 +70,7 @@ export function Fretboard() {
         <Dot x = {dotPosition} z = {-0.1} /> 
       </group>
     } else {
-      return <Dot x = {dotPosition} z = {0} />
+      return <Dot key={i} x = {dotPosition} z = {0} />
     }
   })
 

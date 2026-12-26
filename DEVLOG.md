@@ -17,6 +17,27 @@ Copy this for each new entry:
 -
 -->
 
+## 2026-12-26: A fretboard on screen
+
+**What I did**
+- Replaced the Vite starter page with a full-screen React Three Fiber canvas: a camera, ambient and directional light, OrbitControls and drei's fps counter.
+- Wrote `fretX(n, scaleLength)` and got its three Vitest tests passing.
+- Built the `Fretboard` component: a rosewood neck, 15 frets, 6 strings, and inlay dots at frets 3, 5, 7 and 9 with a pair at 12.
+- Moved the repeated dot code into a small `Dot` component.
+
+**What I learned**
+- A mesh is a geometry (the shape) plus a material (the surface). The mesh goes on the outside. I had them the wrong way round for the strings at first.
+- `boxGeometry` takes width, height and depth along x, y and z. A box is centred on its position, so I had to move the neck by half its length to start it at the nut. Heights work the same way: a 0.2 tall neck at y = 0 has its top at 0.1.
+- `.map()` gives back a new array and leaves the old one alone. At first I threw the result away. It has to be saved and put in the JSX as `{frets}`.
+- Every item from `.map()` needs a `key`. React reads `key` itself and never passes it to the component, so `Dot` doesn't need it in its props.
+- Cylinders stand upright along y. The strings needed a quarter turn, `Math.PI / 2`, because three.js measures rotation in radians. The dots are flat discs, so they needed no turn at all.
+- Picking 1 unit = 10 cm made sizes easy to guess from a real guitar.
+- ESLint rejects `var`, and the deploy runs lint first, so one stray `var` would have stopped the live site updating.
+
+**Next**
+- Claude's part of milestone 1: wood and metal materials, better lighting, and a camera that frames the neck on phones.
+- Merge the pull request and check the live site.
+
 ## 2026-12-25: 3D packages, tests and a visual direction
 
 **What I did**
